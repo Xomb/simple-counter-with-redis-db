@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  # The python app service
+  web:
+    build: .
+    ports:
+      - "8000:80"
+    depends_on:
+      - db
+    command: uvicorn main:app --host 0.0.0.0 --port 80
+  db:
+    image: "redis:alpine"
